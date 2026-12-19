@@ -13,6 +13,18 @@ A curated list of Rattle code and resources.
 
 If you want to contribute, please read [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## Contents
+
+- [Applications](#applications)
+  - [Graphics](#graphics)
+- [License](#license)
+
+## Applications
+
+### Graphics
+
+- [Bob](https://github.com/Bndrwe/bob) - Lightweight 3D modeling, lighting, and path-tracing engine built for AI agents.
+
 <!--lint disable awesome-license-->
 ## License
 
