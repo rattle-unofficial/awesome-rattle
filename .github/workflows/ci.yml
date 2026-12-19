@@ -1,0 +1,74 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  schedule:
+    - cron: '0 6 * * 1'
+
+permissions:
+  contents: read
+
+jobs:
+  awesome-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npx awesome-lint
+
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: lycheeverse/lychee-action@v2
+        with:
+          args: --no-progress --verbose --max-retries 3 README.md CONTRIBUTING.md
+          fail: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  alphabetical-order:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import re, sys
+
+          skip = {"contents", "table of contents", "contributing", "license"}
+          heading_re = re.compile(r"^#{2,6}\s+(.*)")
+          item_re = re.compile(r"^- \[([^\]]+)\]\(")
+
+          section = ""
+          items = []
+          errors = []
+
+          def check():
+              if not section or section.lower() in skip:
+                  return
+              for prev, curr in zip(items, items[1:]):
+                  if prev.lower() > curr.lower():
+                      errors.append(f"[{section}] '{curr}' should come before '{prev}'")
+
+          with open("README.md", encoding="utf-8") as f:
+              for line in f:
+                  h = heading_re.match(line)
+                  if h:
+                      check()
+                      section = h.group(1).strip()
+                      items = []
+                      continue
+                  m = item_re.match(line)
+                  if m:
+                      items.append(m.group(1).strip())
+          check()
+
+          if errors:
+              print("\n".join(errors), file=sys.stderr)
+              sys.exit(1)
+          PY
