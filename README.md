@@ -16,10 +16,15 @@ If you want to contribute, please read [CONTRIBUTING.md](CONTRIBUTING.md).
 ## Contents
 
 - [Applications](#applications)
+  - [Finance](#finance)
   - [Graphics](#graphics)
 - [License](#license)
 
 ## Applications
+
+### Finance
+
+- [OpenTick](https://github.com/RitOnchain/opentick) - Lightweight, self-hosted charting and paper-trading alternative to TradingView.
 
 ### Graphics
 
